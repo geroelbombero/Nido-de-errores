@@ -1,57 +1,78 @@
 import json
 import os
 
-def cargar_datos(archivo):
-    if not os.path.exists(archivo):
-        return {}
-    try:
-        with open(archivo, 'r') as f:
-            return json.load(f)
-    except json.JSONDecodeError:
-        return {}
-def guardar_datos(archivo, datos):
-    carpeta = os.path.dirname(archivo)
-    if carpeta and not os.path.exists(carpeta):
-        os.makedirs(carpeta, exist_ok=True)
-    with open(archivo, 'w') as f:
-        json.dump(datos, f, indent=4)
+ARCHIVO_ESTUDIANTES = os.path.join("data", "estudiantes.json")
 
+estudiantes = {}
 
+def cargarEstudiantes():
+    global estudiantes
+    if os.path.exists(ARCHIVO_ESTUDIANTES):
+        with open(ARCHIVO_ESTUDIANTES, "r", encoding="utf-8") as archivo:
+            try:
+                estudiantes = json.load(archivo)
+            except json.JSONDecodeError:
+                estudiantes = {}
+    else:
+        estudiantes = {}
+    return estudiantes
 
-def pedir_nombre():
+estudiantes = cargarEstudiantes()
+
+def guardarEstudiantes():
+    os.makedirs("data", exist_ok=True)
+    with open(ARCHIVO_ESTUDIANTES, "w", encoding="utf-8") as archivo:
+        json.dump(estudiantes, archivo, indent=4, ensure_ascii=False)
+
+def registroEstudiantes():
     while True:
         nombre = input("Ingrese el nombre: ").strip()
         if nombre and nombre.replace(" ", "").isalpha():
-            return nombre
-        print("\nERROR: Nombre inválido. Debe contener solo letras y espacios, y no estar vacío.\n")
+            break
+        print("ERROR: Nombre inválido. Debe contener solo letras y espacios, y no estar vacío.")
 
-
-def pedir_cedula():
-    while True:
-        cedula = pedir_entero("Ingrese la cédula: ")
-        if 100000 <= cedula <= 9999999999:
-            return cedula
-        print("\nERROR: Cédula inválida. Debe tener entre 6 y 10 dígitos.\n")
-
-
-def pedir_entero(mensaje="Ingrese un número entero: "):
     while True:
         try:
-            valor = int(input(mensaje))
-            return valor
+            cedula = int(input("Ingrese la cédula: "))
+            if 100000 <= cedula <= 9999999999:
+                break
+            print("ERROR: Cédula inválida. Debe tener entre 6 y 10 dígitos.")
         except ValueError:
-            print("\nERROR: Debe ingresar un número entero.\n")
+            print("ERROR: Debe ingresar un número entero.")
 
-def pedir_correo():
+    while True:
+        try:
+            edad = int(input("Ingrese su edad: "))
+            if 15 <= edad <= 90:
+                break
+            print("ERROR: edad inválida. Debe tener entre 15 y 90 años.")
+        except ValueError:
+            print("ERROR: Debe ingresar un número entero.")
+
     while True:
         correo = input("Ingrese el correo electrónico: ").strip()
         if "@" in correo and "." in correo:
-            return correo
-        print("\nERROR: Correo inválido. Debe contener @ y .\n")
+            break
+        print("ERROR: Correo inválido. Debe contener @ y .")
 
-def pedir_carrera():
     while True:
         carrera = input("Ingrese la carrera: ").strip()
         if carrera and carrera.replace(" ", "").isalpha():
-            return carrera
-        print("\nERROR: Carrera inválida. Debe contener solo letras y espacios, y no estar vacío.\n")
+            break
+        print("ERROR: Carrera inválida. Debe contener solo letras y espacios, y no estar vacío.")
+
+    datos = {
+        "nombre": nombre,
+        "cedula": cedula,
+        "edad": edad,
+        "correo": correo,
+        "carrera": carrera
+    }
+
+    estudiantes[str(cedula)] = datos
+
+    guardarEstudiantes()
+
+    print(f"\nSu estudiante se ha registrado con exito! Cedula: {cedula}")
+    return datos
+

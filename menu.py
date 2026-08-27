@@ -28,11 +28,7 @@ def mainBase():
             equipos.mostrarEquipos()
         elif opcion == 3:
             import estudiantes
-            estudiantes.pedir_nombre()
-            estudiantes.pedir_cedula()
-            estudiantes.pedir_entero()
-            estudiantes.pedir_correo()
-            estudiantes.pedir_carrera()
+            estudiantes.registroEstudiantes()
         elif opcion == 4:
             print("Salir")
             break
