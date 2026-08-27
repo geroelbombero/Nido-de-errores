@@ -27,25 +27,25 @@ def guardarEquipos():
 
 def registroEquipos():
     while True:
-        codigo = input("Digite el codigo del equipo a registrar: ")
+        codigo = input("Digite el codigo del equipo a registrar: ").strip()
         if codigo.isdigit():
             break
         print("El codigo ingresado es incorrecto, intente nuevamente.")
 
     while True:
-        tipo = input("Digite el tipo de equipo a registrar: ")
+        tipo = input("Digite el tipo de equipo a registrar: ").strip()
         if tipo.isalpha():
             break
         print("El tipo ingresado es incorrecto, intente nuevamente.")
     
     while True:
-        marca = input("Digite la marca del equipo a registrar: ")
-        if marca.isdigit():
+        marca = input("Digite la marca del equipo a registrar: ").strip()
+        if marca.isalpha():
             break
         print("La marca ingresada es incorrecta, intente nuevamente.")
 
     while True:
-        modelo = input("Digite el modelo del equipo a registrar: ")
+        modelo = input("Digite el modelo del equipo a registrar: ").strip()
         if modelo.isdigit():
             break
         print("El modelo ingresado es incorrecto, intente nuevamente.")
@@ -61,5 +61,7 @@ def registroEquipos():
 
     equipos[codigo] = datos
 
+    guardarEquipos()
 
-        
+    print("\nSu equipo se ha registrado con exito!")
+    return datos
