@@ -25,33 +25,33 @@ def guardarEquipos():
     with open(ARCHIVO_EQUIPOS, "w", encoding="utf-8") as archivo:
         json.dump(equipos, archivo, indent=4, ensure_ascii=False)
 
+def generarIdCodigo():
+    numero = len(equipos) + 1
+    while f"CODIGO {numero:03d}" in equipos:
+        numero += 1
+    return f"CODIGO {numero:03d}"
+
 def registroEquipos():
     while True:
-        codigo = input("Digite el codigo del equipo a registrar: ").strip()
-        if codigo.isdigit():
-            break
-        print("El codigo ingresado es incorrecto, intente nuevamente.")
-
-    while True:
         tipo = input("Digite el tipo de equipo a registrar: ").strip()
-        if tipo.isalpha():
+        if tipo.replace("", "").isalpha():
             break
         print("El tipo ingresado es incorrecto, intente nuevamente.")
     
     while True:
         marca = input("Digite la marca del equipo a registrar: ").strip()
-        if marca.isalpha():
+        if marca.replace("", "").isalpha():
             break
         print("La marca ingresada es incorrecta, intente nuevamente.")
 
     while True:
         modelo = input("Digite el modelo del equipo a registrar: ").strip()
-        if modelo.isdigit():
+        if modelo:
             break
         print("El modelo ingresado es incorrecto, intente nuevamente.")
 
     estado = "Disponible"
-
+    codigo = generarIdCodigo()
     datos = {
         "tipo": tipo,
         "marca": marca,
@@ -63,5 +63,20 @@ def registroEquipos():
 
     guardarEquipos()
 
-    print("\nSu equipo se ha registrado con exito!")
+    print(f"\nSu equipo se ha registrado con exito! Codigo: {codigo}")
     return datos
+
+def mostrarEquipos():
+    if not equipos:
+        print("\nNo hay equipos registrados.")
+        return
+    
+    print("\n" + "="*60)
+    print(f"{'CODIGO':<12} {'TIPO':<15} {'MARCA':<15} {'MODELO':<15} {'ESTADO':<10}")
+    print("="*60)
+    
+    for codigo, datos in equipos.items():
+        print(f"{codigo:<12} {datos['tipo']:<15} {datos['marca']:<15} {datos['modelo']:<15} {datos['estado']:<10}")
+    
+    print("="*60)
+    print(f"Total de equipos: {len(equipos)}")
