@@ -1,4 +1,4 @@
-print ""
+print ("")
 
 def menu ():
 
@@ -13,15 +13,18 @@ def menu ():
     def mainBase():
         while (True):
             menu()
-            opcion = input("Ingrese una opcion: ")
+            opcion = input("Ingrese la opcion que desea realizar: ")
+            if opcion.isalpha():
+                print("La respuesta es invalida porfavor ingrese un numero")
+                mainBase()
             if opcion == "1":
-                print("Registrar equipos tecnologicos")
+                import equipos
             elif opcion == "2":
-                print("Consultar equipos tecnologicos y su disponibilidad")
+                import equipos
+                equipos.mostrarEquipos()
             elif opcion == "3":
-                print("Registrar estudiantes")
+                import estudiantes
             elif opcion == "4":
                 print("Salir")
                 break
-            else:
-                print("Opcion invalida. Por favor intente de nuevo.")
+            print("Gracias por usar este portal de prestamos vuelva pronto.")

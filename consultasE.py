@@ -1,1 +1,0 @@
-def buscarEquipos(codigo):
